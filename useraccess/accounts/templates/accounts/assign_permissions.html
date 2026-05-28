@@ -1,0 +1,24 @@
+<form method="post">
+  {% csrf_token %}
+  <label>User:</label>
+  <select name="user">
+    {% for user in users %}
+    <option value="{{ user.id }}">{{ user.username }}</option>
+    {% endfor %}
+  </select>
+
+  <label>Group:</label>
+  <select name="group">
+    {% for group in groups %}
+    <option value="{{ group.id }}">{{ group.name }}</option>
+    {% endfor %}
+  </select>
+
+  <label>Permissions:</label><br />
+  {% for perm in permissions %}
+  <input type="checkbox" name="permissions" value="{{ perm.id }}" />{{ perm.name
+  }}<br />
+  {% endfor %}
+
+  <button type="submit">Assign</button>
+</form>
